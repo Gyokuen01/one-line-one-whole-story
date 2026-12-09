@@ -28,8 +28,12 @@ def main() -> None:
         raise ValueError("line must not be blank")
     if not 1 <= len(text) <= 240:
         raise ValueError(f"line must be 1-240 characters, got {len(text)}")
+    if "\n" in text or "\r" in text:
+        raise ValueError("line must be a single line")
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(text, encoding="utf-8")
+    if OUTPUT_PATH.read_text(encoding="utf-8") != text:
+        raise ValueError("round-trip mismatch writing entry")
     print(text)
 
 
